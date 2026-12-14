@@ -7,7 +7,13 @@ from aiogram.enums import ParseMode
 from pyrogram import Client
 
 from apis.api import close_session
-from handlers import admin_handler, call_all_handler, summary_handler, video_handler
+from handlers import (
+    admin_handler,
+    call_all_handler,
+    call_groups_handler,
+    summary_handler,
+    video_handler,
+)
 from utils import storage
 from utils.config import (
     ADMIN_IDS,
@@ -31,6 +37,7 @@ async def main() -> None:
     else:
         logger.info("Admin panel is disabled (ADMIN_IDS is not set)")
     dp.include_router(call_all_handler.router)
+    dp.include_router(call_groups_handler.router)
     if VIDEO_DOWNLOAD_ENABLED:
         dp.include_router(video_handler.router)
     else:
